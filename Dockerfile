@@ -66,7 +66,8 @@ RUN \
     pip install --no-cache-dir \
       mkdocs-material[recommended] \
       mkdocs-material[git] \
-      mkdocs-material[imaging]; \
+      mkdocs-material[imaging] \
+      mkdocs_puml; \
   fi \
 && \
   if [ -e user-requirements.txt ]; then \
@@ -107,4 +108,4 @@ EXPOSE 8000
 
 # Start development server by default
 ENTRYPOINT ["/sbin/tini", "--", "mkdocs"]
-CMD ["serve", "--dev-addr=0.0.0.0:8000"]
+CMD ["serve", "--dev-addr=0.0.0.0:8000", "--livereload"]
